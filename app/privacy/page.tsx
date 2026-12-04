@@ -58,11 +58,10 @@ export default function PrivacyPage() {
                 3. Website Analytics
               </h2>
               <p className="mt-2">
-                This website uses privacy-friendly, cookieless PostHog analytics
-                to understand page visits and which interactive demos visitors
-                explore. Analytics run in memory-only mode without setting
-                advertising cookies, and we never send your email address or
-                sell visitor data to third parties.
+                This website uses privacy-friendly, cookieless Vercel Web
+                Analytics and Vercel Speed Insights to understand page visits
+                and performance. Neither sets advertising cookies, and we never
+                send your email address or sell visitor data to third parties.
               </p>
             </section>
 

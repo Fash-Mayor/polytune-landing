@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { demoTracks } from "@/lib/demo-data";
 import { speak } from "@/lib/hooks";
-import { trackEvent } from "@/lib/analytics";
 
 type StudyMode = "learn" | "blur" | "cloze" | "immersion";
 type ConsoleTab = "study" | "quiz" | "shadow";
@@ -67,12 +66,7 @@ export function StudioDeck() {
   };
 
   const toggleSave = (id: string) => {
-    const nextSaved = !savedIds[id];
-    setSavedIds((prev) => ({ ...prev, [id]: nextSaved }));
-    trackEvent("Studio_Deck_Word_Saved", {
-      language: track.langName,
-      saved: nextSaved,
-    });
+    setSavedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   const savedInTrack = track.tokens.filter((t) => savedIds[t.id]).length;
@@ -83,9 +77,6 @@ export function StudioDeck() {
 
   const runShadowDemo = () => {
     setShadowState("scanning");
-    trackEvent("Studio_Deck_Shadow_Simulated", {
-      language: track.langName,
-    });
     window.setTimeout(() => setShadowState("scored"), 1100);
   };
 
@@ -193,13 +184,7 @@ export function StudioDeck() {
                   role="tab"
                   type="button"
                   aria-selected={active}
-                  onClick={() => {
-                    setTab(item.id);
-                    trackEvent("Studio_Deck_Tab_Changed", {
-                      tab: item.id,
-                      language: track.langName,
-                    });
-                  }}
+                  onClick={() => setTab(item.id)}
                   className={`flex items-center justify-center gap-2 border-b-2 px-2.5 py-4 transition sm:px-3 ${
                     active
                       ? "border-signal bg-[#181A17] text-bone"
@@ -249,10 +234,6 @@ export function StudioDeck() {
                             setMode(m.id);
                             setRevealedBlur(false);
                             setRevealedCloze({});
-                            trackEvent("Studio_Deck_Mode_Changed", {
-                              mode: m.id,
-                              language: track.langName,
-                            });
                           }}
                           aria-pressed={active}
                           className={`rounded-xl border px-3 py-2.5 text-left transition ${
@@ -537,13 +518,7 @@ export function StudioDeck() {
                       <button
                         key={opt}
                         type="button"
-                        onClick={() => {
-                          setQuizChoice(idx);
-                          trackEvent("Studio_Deck_Quiz_Answered", {
-                            language: track.langName,
-                            correct: idx === track.quiz.correctIndex,
-                          });
-                        }}
+                        onClick={() => setQuizChoice(idx)}
                         className={`rounded-xl border px-4 py-3 text-left text-sm transition ${cls}`}
                       >
                         <span className="mr-2 font-mono text-xs text-[#9A958A]">

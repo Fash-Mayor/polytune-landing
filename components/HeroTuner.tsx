@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { languages } from "@/lib/languages";
 import { speak } from "@/lib/hooks";
-import { trackEvent } from "@/lib/analytics";
 import { WaitlistForm } from "./WaitlistForm";
 
 export function HeroTuner() {
@@ -15,28 +14,11 @@ export function HeroTuner() {
   const active = languages[index];
   const pct = (index / (languages.length - 1)) * 100;
 
-  const selectLanguage = (nextIndex: number) => {
-    if (nextIndex === index) return;
-    const nextLang = languages[nextIndex];
-    setIndex(nextIndex);
-    if (nextLang) {
-      trackEvent("Tuner_Language_Changed", {
-        language: nextLang.name,
-        code: nextLang.code,
-        freq: nextLang.freq,
-      });
-    }
-  };
-
   const handleSpeak = (rate: number) => {
     const ok = speak(active.line.text, active.tts, rate);
     if (!ok) return;
     setSpeakingRate(rate);
     setIsSpinning(true);
-    trackEvent("Tuner_Audio_Played", {
-      language: active.name,
-      rate,
-    });
     window.setTimeout(() => {
       setSpeakingRate(null);
     }, rate < 1 ? 3000 : 2100);
@@ -293,7 +275,7 @@ export function HeroTuner() {
                 max={languages.length - 1}
                 step={1}
                 value={index}
-                onChange={(e) => selectLanguage(Number(e.target.value))}
+                onChange={(e) => setIndex(Number(e.target.value))}
                 className="absolute inset-0 h-8 w-full cursor-pointer opacity-0"
               />
             </div>
@@ -306,7 +288,7 @@ export function HeroTuner() {
                   <button
                     key={lang.slug}
                     type="button"
-                    onClick={() => selectLanguage(i)}
+                    onClick={() => setIndex(i)}
                     aria-pressed={isActive}
                     className={`flex flex-col items-center rounded-xl border py-2 font-mono transition ${
                       isActive

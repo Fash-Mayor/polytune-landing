@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { sampleFlashcards } from "@/lib/demo-data";
-import { trackEvent } from "@/lib/analytics";
 
 export function LinerNotesSection() {
   const [cardIndex, setCardIndex] = useState(0);
@@ -20,10 +19,6 @@ export function LinerNotesSection() {
     setLastInterval(card.intervals[rating]);
     setFlipped(false);
     setCardIndex((i) => (i + 1) % sampleFlashcards.length);
-    trackEvent("Flashcard_Rated", {
-      language: card.lang,
-      rating,
-    });
   };
 
   return (

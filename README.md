@@ -27,4 +27,4 @@ Copy `.env.example` to `.env.local` (or set environment variables in Vercel/your
 
 - `NEXT_PUBLIC_SITE_URL` — your canonical production URL (e.g. `https://polytune.app`)
 - `SUPABASE_URL` & `SUPABASE_SERVICE_ROLE_KEY` — run `supabase/waitlist.sql` in your Supabase SQL Editor to store waitlist signups persistently.
-- `NEXT_PUBLIC_POSTHOG_KEY` & `NEXT_PUBLIC_POSTHOG_HOST` — optional PostHog Project API key and ingest host (`https://us.i.posthog.com` or `https://eu.i.posthog.com`) for cookieless web analytics via the built-in `/ingest` reverse proxy.
+- **Vercel Web Analytics & Speed Insights** — pre-wired in `app/layout.tsx` (zero env vars required; toggle both on in your Vercel project dashboard).

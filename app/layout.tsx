@@ -3,7 +3,8 @@ import { Fraunces, JetBrains_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { buildRootGraph } from "@/lib/jsonld";
-import { PostHogProvider } from "@/components/PostHogProvider";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -89,7 +90,9 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <PostHogProvider>{children}</PostHogProvider>
+        {children}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
