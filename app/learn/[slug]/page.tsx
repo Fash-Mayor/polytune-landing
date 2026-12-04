@@ -65,17 +65,17 @@ export default async function LanguageGuidePage({ params }: PageProps) {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="border-b border-[#292824] bg-[#0B0B0A] py-14 sm:py-20 studio-grid">
+        <section className="border-b border-hairline bg-obsidian py-14 sm:py-20 studio-grid">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <nav
               aria-label="Breadcrumb"
               className="flex items-center gap-2 font-mono text-xs text-[#8E897E]"
             >
-              <Link href="/" className="hover:text-[#F3EFE6]">
+              <Link href="/" className="hover:text-bone">
                 {site.name}
               </Link>
               <span aria-hidden="true">/</span>
-              <span className="text-[#4ADE80]">
+              <span className="text-signal-bright">
                 {lang.freq.toFixed(1)} MHz · {lang.name}
               </span>
             </nav>
@@ -84,14 +84,14 @@ export default async function LanguageGuidePage({ params }: PageProps) {
               <div className="lg:col-span-7">
                 <p
                   dir={lang.dir}
-                  className="font-mono text-xs uppercase tracking-[0.2em] text-[#4ADE80]"
+                  className="font-mono text-xs uppercase tracking-[0.2em] text-signal-bright"
                 >
                   {lang.native} · “{lang.song.word}”
                   {lang.song.roman ? ` (${lang.song.roman})` : ""}
                 </p>
-                <h1 className="mt-3 font-editorial text-5xl leading-[0.98] tracking-tight text-[#F3EFE6] sm:text-7xl">
+                <h1 className="mt-3 font-editorial text-5xl leading-[0.98] tracking-tight text-bone sm:text-7xl">
                   Learn {lang.name} with{" "}
-                  <em className="italic text-[#4ADE80]">music.</em>
+                  <em className="italic text-signal-bright">music.</em>
                 </h1>
                 <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#B8B2A6] sm:text-lg">
                   {lang.intro}
@@ -107,21 +107,21 @@ export default async function LanguageGuidePage({ params }: PageProps) {
               </div>
 
               {/* Interactive sample card */}
-              <div className="rounded-3xl border border-[#292824] bg-[#131311] p-6 lg:col-span-5">
-                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-[#7D786D]">
+              <div className="rounded-3xl border border-hairline bg-chassis p-6 lg:col-span-5">
+                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A958A]">
                   <span>Sample Practice Line</span>
-                  <span className="text-[#4ADE80]">
+                  <span className="text-signal-bright">
                     {lang.freq.toFixed(1)} MHz
                   </span>
                 </div>
                 <p
                   dir={lang.dir}
-                  className="mt-4 text-2xl font-semibold text-[#F3EFE6]"
+                  className="mt-4 text-2xl font-semibold text-bone"
                 >
                   {lang.line.text}
                 </p>
                 {lang.line.roman && (
-                  <p className="mt-2 font-mono text-sm text-[#4ADE80]">
+                  <p className="mt-2 font-mono text-sm text-signal-bright">
                     {lang.line.roman}
                   </p>
                 )}
@@ -134,7 +134,7 @@ export default async function LanguageGuidePage({ params }: PageProps) {
                 </div>
 
                 <div className="mt-5 border-t border-[#22211E] pt-4">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7D786D]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9A958A]">
                     Script Support
                   </p>
                   <p className="mt-1 text-xs text-[#B8B2A6]">{lang.scripts}</p>
@@ -142,7 +142,7 @@ export default async function LanguageGuidePage({ params }: PageProps) {
                     {lang.genres.map((g) => (
                       <span
                         key={g}
-                        className="rounded-md border border-[#292824] bg-[#0B0B0A] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#9A958A]"
+                        className="rounded-md border border-hairline bg-obsidian px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#9A958A]"
                       >
                         {g}
                       </span>
@@ -157,19 +157,19 @@ export default async function LanguageGuidePage({ params }: PageProps) {
         {/* Three points in warm liner-note paper */}
         <section className="paper-surface border-b border-[#D9D2C3] py-16 sm:py-24">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#15803D]">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#166534]">
               Why {lang.name} sticks in song
             </p>
             <div className="mt-8 grid gap-6 md:grid-cols-3">
               {lang.points.map((pt, idx) => (
                 <article
                   key={pt.title}
-                  className="rounded-2xl border border-[#141412]/15 bg-[#ECE6D9] p-6"
+                  className="rounded-2xl border border-ink/15 bg-[#ECE6D9] p-6"
                 >
-                  <span className="font-mono text-xs font-semibold text-[#15803D]">
+                  <span className="font-mono text-xs font-semibold text-[#166534]">
                     0{idx + 1}
                   </span>
-                  <h2 className="mt-3 font-editorial text-2xl text-[#141412]">
+                  <h2 className="mt-3 font-editorial text-2xl text-ink">
                     {pt.title}
                   </h2>
                   <p className="mt-2.5 text-sm leading-relaxed text-[#47433B]">
@@ -182,25 +182,25 @@ export default async function LanguageGuidePage({ params }: PageProps) {
         </section>
 
         {/* Language-specific FAQs */}
-        <section className="border-b border-[#292824] bg-[#0B0B0A] py-16 sm:py-24">
+        <section className="border-b border-hairline bg-obsidian py-16 sm:py-24">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#4ADE80]">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-signal-bright">
                   {lang.name} FAQ
                 </p>
-                <h2 className="mt-3 font-editorial text-3xl text-[#F3EFE6] sm:text-4xl">
+                <h2 className="mt-3 font-editorial text-3xl text-bone sm:text-4xl">
                   Common questions about learning {lang.name} with songs.
                 </h2>
               </div>
-              <div className="divide-y divide-[#22211E] border-y border-[#292824] lg:col-span-8">
+              <div className="divide-y divide-[#22211E] border-y border-hairline lg:col-span-8">
                 {lang.faqs.map((item) => (
                   <details key={item.q} open className="group py-5">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-[#F3EFE6]">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-bone">
                       <span>{item.q}</span>
                       <span
                         aria-hidden="true"
-                        className="font-mono text-xs text-[#4ADE80] transition-transform group-open:rotate-45"
+                        className="font-mono text-xs text-signal-bright transition-transform group-open:rotate-45"
                       >
                         +
                       </span>
@@ -214,8 +214,8 @@ export default async function LanguageGuidePage({ params }: PageProps) {
             </div>
 
             {/* Other frequencies */}
-            <div className="mt-16 border-t border-[#292824] pt-10">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7D786D]">
+            <div className="mt-16 border-t border-hairline pt-10">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#9A958A]">
                 Tune Another Frequency
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -223,9 +223,9 @@ export default async function LanguageGuidePage({ params }: PageProps) {
                   <Link
                     key={o.slug}
                     href={`/learn/${o.slug}`}
-                    className="rounded-full border border-[#292824] bg-[#131311] px-4 py-2 text-xs text-[#B8B2A6] transition hover:border-[#22C55E] hover:text-[#4ADE80]"
+                    className="rounded-full border border-hairline bg-chassis px-4 py-2 text-xs text-[#B8B2A6] transition hover:border-signal hover:text-signal-bright"
                   >
-                    <span className="mr-1.5 font-mono text-[10px] opacity-60">
+                    <span className="mr-1.5 font-mono text-[10px] text-[#9A958A]">
                       {o.freq.toFixed(1)}
                     </span>
                     {o.name}

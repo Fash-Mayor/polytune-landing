@@ -20,7 +20,7 @@ export function GET() {
     "## Core Learning Capabilities",
     "- Runs alongside existing Android music players (Spotify, YouTube Music, and other media-session players) without recording user audio.",
     "- Word-by-word AI Deep Dive: part of speech, phonetic syllable guides, literal vs. natural meaning, and contextual grammar notes.",
-    "- Song Lessons & 60-Second Quizzes: CEFR/difficulty rating per song, key vocabulary, core grammar patterns, and interactive recall checks.",
+    "- Song Lessons & Quizzes: CEFR/difficulty rating per song, key vocabulary, core grammar patterns, and interactive recall checks.",
     "- Four Progressive Study Modes: Learn (full support), Blur Recall, Smart Cloze (Listen & Catch), and Immersion.",
     "- Tap-to-Seek & Chorus A/B Looping: repeat tricky bars and fast passages until your ear catches every word.",
     "- AI Pronunciation Scoring: record a 2–12 second take to receive a 0–100 overall score, word-level feedback (good, close, missed), and short coaching tips.",

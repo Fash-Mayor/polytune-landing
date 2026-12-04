@@ -25,8 +25,8 @@ export function SpeakPhraseButton({ text, lang }: SpeakPhraseButtonProps) {
         onClick={() => play(1)}
         className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-xs transition ${
           rate === 1
-            ? "border-[#22C55E] bg-[#22C55E] font-semibold text-[#0B0B0A]"
-            : "border-[#292824] bg-[#161614] text-[#F3EFE6] hover:border-[#4ADE80]"
+            ? "border-signal bg-signal font-semibold text-obsidian"
+            : "border-hairline bg-[#161614] text-bone hover:border-signal-bright"
         }`}
       >
         <span aria-hidden="true">▶</span>
@@ -37,8 +37,8 @@ export function SpeakPhraseButton({ text, lang }: SpeakPhraseButtonProps) {
         onClick={() => play(0.7)}
         className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-xs transition ${
           rate === 0.7
-            ? "border-[#F59E0B] bg-[#F59E0B] font-semibold text-[#0B0B0A]"
-            : "border-[#292824] bg-[#161614] text-[#F3EFE6] hover:border-[#F59E0B]"
+            ? "border-amber-led bg-amber-led font-semibold text-obsidian"
+            : "border-hairline bg-[#161614] text-bone hover:border-amber-led"
         }`}
       >
         <span aria-hidden="true">🐢</span>

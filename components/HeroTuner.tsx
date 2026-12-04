@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { languages } from "@/lib/languages";
 import { speak } from "@/lib/hooks";
+import { trackEvent } from "@/lib/analytics";
 import { WaitlistForm } from "./WaitlistForm";
 
 export function HeroTuner() {
@@ -14,11 +15,28 @@ export function HeroTuner() {
   const active = languages[index];
   const pct = (index / (languages.length - 1)) * 100;
 
+  const selectLanguage = (nextIndex: number) => {
+    if (nextIndex === index) return;
+    const nextLang = languages[nextIndex];
+    setIndex(nextIndex);
+    if (nextLang) {
+      trackEvent("Tuner_Language_Changed", {
+        language: nextLang.name,
+        code: nextLang.code,
+        freq: nextLang.freq,
+      });
+    }
+  };
+
   const handleSpeak = (rate: number) => {
     const ok = speak(active.line.text, active.tts, rate);
     if (!ok) return;
     setSpeakingRate(rate);
     setIsSpinning(true);
+    trackEvent("Tuner_Audio_Played", {
+      language: active.name,
+      rate,
+    });
     window.setTimeout(() => {
       setSpeakingRate(null);
     }, rate < 1 ? 3000 : 2100);
@@ -27,7 +45,7 @@ export function HeroTuner() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-[#292824] studio-grid"
+      className="relative overflow-hidden border-b border-hairline studio-grid"
     >
       {/* Subtle top-edge warm emerald hardware wash */}
       <div
@@ -35,30 +53,30 @@ export function HeroTuner() {
         className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(34,197,94,0.12),transparent_68%)]"
       />
 
-      <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-12 sm:px-8 sm:pb-24 sm:pt-16 lg:pt-20">
+      <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pb-24 sm:pt-10 lg:pt-16">
         {/* Top studio telemetry row */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#292824] pb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8E897E]">
+        {/* <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8E897E]">
           <div className="flex items-center gap-2.5">
-            <span className="h-2 w-2 rounded-full bg-[#22C55E] animate-led" />
+            <span className="h-2 w-2 rounded-full bg-signal animate-led" />
             <span>AI Musical Language Learning Platform</span>
           </div>
           <div className="flex items-center gap-4">
             <span>10 Explanation Languages</span>
             <span className="hidden sm:inline">·</span>
-            <span className="hidden text-[#4ADE80] sm:inline">
+            <span className="hidden text-signal-bright sm:inline">
               Android Early Access Open
             </span>
           </div>
-        </div>
+        </div> */}
 
         {/* Main poster hero row */}
         <div className="mt-10 grid items-end gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <h1 className="font-editorial text-[clamp(3.1rem,8.4vw,6.8rem)] leading-[0.93] tracking-[-0.03em] text-[#F3EFE6]">
+            <h1 className="font-editorial text-[clamp(3.1rem,8.4vw,6.8rem)] leading-[0.93] tracking-[-0.03em] text-bone">
               Your playlist
               <br />
               is the{" "}
-              <em className="italic text-[#4ADE80]">syllabus.</em>
+              <em className="italic text-signal-bright">syllabus.</em>
             </h1>
           </div>
 
@@ -66,7 +84,7 @@ export function HeroTuner() {
             <p className="text-base leading-relaxed text-[#B8B2A6] sm:text-lg">
               PolyTune runs alongside the music apps you already play and turns
               every chorus into a structured lesson — word-by-word AI
-              breakdowns, grammar notes, pronunciation scoring, 60-second
+              breakdowns, grammar notes, pronunciation scoring, 
               quizzes, and FSRS flashcards.
             </p>
             <div className="mt-6">
@@ -76,12 +94,12 @@ export function HeroTuner() {
         </div>
 
         {/* Interactive Hi-Fi Analog FM Tuner */}
-        <div className="mt-14 rounded-3xl border border-[#292824] bg-[#131311] shadow-[0_32px_90px_rgba(0,0,0,0.6)]">
+        <div className="mt-14 rounded-3xl border border-hairline bg-chassis shadow-[0_32px_90px_rgba(0,0,0,0.6)]">
           {/* Instrument bezel header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#292824] px-5 py-3.5 sm:px-7">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline px-5 py-3.5 sm:px-7">
             <div className="flex items-center gap-3">
-              <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-[#292824] bg-[#0B0B0A] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#4ADE80]">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#22C55E]" />
+              <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-signal-bright">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
                 LIVE TUNER
               </span>
               <span className="font-mono text-xs text-[#9A958A]">
@@ -89,10 +107,10 @@ export function HeroTuner() {
               </span>
             </div>
             <div className="flex items-center gap-3 font-mono text-xs">
-              <span className="text-[#7D786D]">SIGNAL</span>
-              <span className="text-sm font-semibold tabular-nums text-[#F3EFE6]">
+              <span className="text-[#9A958A]">SIGNAL</span>
+              <span className="text-sm font-semibold tabular-nums text-bone">
                 {active.freq.toFixed(1)}{" "}
-                <span className="text-[#4ADE80]">MHz</span>
+                <span className="text-signal-bright">MHz</span>
               </span>
             </div>
           </div>
@@ -113,22 +131,22 @@ export function HeroTuner() {
                   }`}
                 />
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#0B0B0A]">
+                  <span className="rounded-full bg-signal px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-[0.18em] text-obsidian">
                     {active.code.toUpperCase()}
                   </span>
                 </div>
               </button>
 
               <div className="min-w-0">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7D786D]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A958A]">
                   Tuned Language
                 </p>
-                <p className="mt-1 font-editorial text-3xl text-[#F3EFE6]">
+                <p className="mt-1 font-editorial text-3xl text-bone">
                   {active.name}
                 </p>
                 <p
                   dir={active.dir}
-                  className="mt-0.5 font-mono text-xs text-[#4ADE80]"
+                  className="mt-0.5 font-mono text-xs text-signal-bright"
                 >
                   {active.native} · “{active.song.word}”
                   {active.song.roman ? ` (${active.song.roman})` : ""}
@@ -151,7 +169,7 @@ export function HeroTuner() {
                         }}
                         className={`w-1 rounded-full transition-colors ${
                           speakingRate !== null
-                            ? "bg-[#4ADE80] eq-bar"
+                            ? "bg-signal-bright eq-bar"
                             : "bg-[#2E2D28]"
                         }`}
                       />
@@ -162,14 +180,14 @@ export function HeroTuner() {
             </div>
 
             {/* Active practice phrase readout */}
-            <div className="rounded-2xl border border-[#292824] bg-[#0B0B0A] p-5 sm:p-6 lg:col-span-8">
+            <div className="rounded-2xl border border-hairline bg-obsidian p-5 sm:p-6 lg:col-span-8">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7D786D]">
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9A958A]">
                   Original Practice Phrase · {active.scripts}
                 </span>
                 <Link
                   href={`/learn/${active.slug}`}
-                  className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#4ADE80] hover:underline"
+                  className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal-bright hover:underline"
                 >
                   {active.name} Guide ↗
                 </Link>
@@ -177,13 +195,13 @@ export function HeroTuner() {
 
               <p
                 dir={active.dir}
-                className="mt-4 text-2xl font-semibold tracking-tight text-[#F3EFE6] sm:text-3xl"
+                className="mt-4 text-2xl font-semibold tracking-tight text-bone sm:text-3xl"
               >
                 {active.line.text}
               </p>
 
               {active.line.roman && (
-                <p className="mt-2 font-mono text-sm text-[#4ADE80]">
+                <p className="mt-2 font-mono text-sm text-signal-bright">
                   {active.line.roman}
                 </p>
               )}
@@ -199,8 +217,8 @@ export function HeroTuner() {
                     onClick={() => handleSpeak(1)}
                     className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-xs transition ${
                       speakingRate === 1
-                        ? "border-[#22C55E] bg-[#22C55E] font-semibold text-[#0B0B0A]"
-                        : "border-[#292824] bg-[#161614] text-[#F3EFE6] hover:border-[#4ADE80]"
+                        ? "border-signal bg-signal font-semibold text-obsidian"
+                        : "border-hairline bg-[#161614] text-bone hover:border-signal-bright"
                     }`}
                   >
                     <span aria-hidden="true">▶</span>
@@ -211,8 +229,8 @@ export function HeroTuner() {
                     onClick={() => handleSpeak(0.7)}
                     className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-xs transition ${
                       speakingRate === 0.7
-                        ? "border-[#F59E0B] bg-[#F59E0B] font-semibold text-[#0B0B0A]"
-                        : "border-[#292824] bg-[#161614] text-[#F3EFE6] hover:border-[#F59E0B]"
+                        ? "border-amber-led bg-amber-led font-semibold text-obsidian"
+                        : "border-hairline bg-[#161614] text-bone hover:border-amber-led"
                     }`}
                   >
                     <span aria-hidden="true">🐢</span>
@@ -235,7 +253,7 @@ export function HeroTuner() {
           </div>
 
           {/* Analog Frequency Dial Rail */}
-          <div className="border-t border-[#292824] bg-[#0F0F0D] px-5 py-5 sm:px-8 rounded-b-3xl">
+          <div className="border-t border-hairline bg-[#0F0F0D] px-5 py-5 sm:px-8 rounded-b-3xl">
             <div className="relative">
               {/* Visual tick ruler */}
               <div
@@ -259,9 +277,9 @@ export function HeroTuner() {
               <div
                 aria-hidden="true"
                 style={{ left: `calc(${pct}% - 1px)` }}
-                className="pointer-events-none absolute top-0 h-8 w-0.5 bg-[#22C55E] shadow-[0_0_12px_#22C55E] transition-[left] duration-200"
+                className="pointer-events-none absolute top-0 h-8 w-0.5 bg-signal shadow-[0_0_12px_#22C55E] transition-[left] duration-200"
               >
-                <span className="absolute -left-1.5 -top-1.5 h-3.5 w-3.5 rounded-full border-2 border-[#0B0B0A] bg-[#4ADE80]" />
+                <span className="absolute -left-1.5 -top-1.5 h-3.5 w-3.5 rounded-full border-2 border-obsidian bg-signal-bright" />
               </div>
 
               {/* Accessible range slider overlaid */}
@@ -275,7 +293,7 @@ export function HeroTuner() {
                 max={languages.length - 1}
                 step={1}
                 value={index}
-                onChange={(e) => setIndex(Number(e.target.value))}
+                onChange={(e) => selectLanguage(Number(e.target.value))}
                 className="absolute inset-0 h-8 w-full cursor-pointer opacity-0"
               />
             </div>
@@ -288,18 +306,18 @@ export function HeroTuner() {
                   <button
                     key={lang.slug}
                     type="button"
-                    onClick={() => setIndex(i)}
+                    onClick={() => selectLanguage(i)}
                     aria-pressed={isActive}
                     className={`flex flex-col items-center rounded-xl border py-2 font-mono transition ${
                       isActive
-                        ? "border-[#22C55E] bg-[#22C55E]/15 text-[#4ADE80]"
-                        : "border-transparent bg-[#161614] text-[#8E897E] hover:border-[#292824] hover:text-[#F3EFE6]"
+                        ? "border-signal bg-signal/15 text-signal-bright"
+                        : "border-transparent bg-[#161614] text-[#A6A094] hover:border-hairline hover:text-bone"
                     }`}
                   >
                     <span className="text-[11px] font-semibold">
                       {lang.code.toUpperCase()}
                     </span>
-                    <span className="text-[10px] opacity-75">
+                    <span className="text-[10px]">
                       {lang.freq.toFixed(1)}
                     </span>
                   </button>
@@ -311,28 +329,28 @@ export function HeroTuner() {
       </div>
 
       {/* Tactile genre/script ticker strip */}
-      <div className="overflow-hidden border-t border-[#292824] bg-[#0F0F0D] py-3">
-        <div className="flex w-max animate-ticker gap-8 font-mono text-[11px] uppercase tracking-[0.2em] text-[#7D786D]">
+      <div className="overflow-hidden border-t border-hairline bg-[#0F0F0D] py-3">
+        <div className="flex w-max animate-ticker gap-8 font-mono text-[11px] uppercase tracking-[0.2em] text-[#9A958A]">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center gap-8">
               <span>J-Pop & Anime OSTs</span>
-              <span className="text-[#22C55E]">●</span>
+              <span className="text-signal">●</span>
               <span>K-Pop & K-R&amp;B</span>
-              <span className="text-[#22C55E]">●</span>
+              <span className="text-signal">●</span>
               <span>Reggaeton & Latin Pop</span>
-              <span className="text-[#22C55E]">●</span>
+              <span className="text-signal">●</span>
               <span>Chanson & French Rap</span>
-              <span className="text-[#22C55E]">●</span>
+              <span className="text-signal">●</span>
               <span>Mandopop</span>
-              <span className="text-[#22C55E]">●</span>
+              <span className="text-signal">●</span>
               <span>Bossa Nova & MPB</span>
-              <span className="text-[#22C55E]">●</span>
+              <span className="text-signal">●</span>
               <span>Bollywood</span>
-              <span className="text-[#22C55E]">●</span>
+              <span className="text-signal">●</span>
               <span>Arabic Pop</span>
-              <span className="text-[#22C55E]">●</span>
+              <span className="text-signal">●</span>
               <span>Deutschrap</span>
-              <span className="text-[#22C55E]">●</span>
+              <span className="text-signal">●</span>
             </div>
           ))}
         </div>

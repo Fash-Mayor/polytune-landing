@@ -14,21 +14,21 @@ export default function TermsPage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 bg-[#0B0B0A] py-16 sm:py-24">
+      <main className="flex-1 bg-obsidian py-16 sm:py-24">
         <article className="mx-auto max-w-3xl px-5 sm:px-8">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#4ADE80]">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-signal-bright">
             Legal · Terms of Use
           </p>
-          <h1 className="mt-3 font-editorial text-4xl text-[#F3EFE6] sm:text-5xl">
+          <h1 className="mt-3 font-editorial text-4xl text-bone sm:text-5xl">
             Terms of Use
           </h1>
-          <p className="mt-3 font-mono text-xs text-[#7D786D]">
+          <p className="mt-3 font-mono text-xs text-[#9A958A]">
             Last updated: December 2026
           </p>
 
           <div className="mt-10 space-y-8 text-sm leading-relaxed text-[#B8B2A6] sm:text-base">
             <section>
-              <h2 className="font-editorial text-2xl text-[#F3EFE6]">
+              <h2 className="font-editorial text-2xl text-bone">
                 1. Early Access &amp; Waitlist
               </h2>
               <p className="mt-2">
@@ -40,7 +40,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="font-editorial text-2xl text-[#F3EFE6]">
+              <h2 className="font-editorial text-2xl text-bone">
                 2. Intellectual Property
               </h2>
               <p className="mt-2">
@@ -52,14 +52,14 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="font-editorial text-2xl text-[#F3EFE6]">
+              <h2 className="font-editorial text-2xl text-bone">
                 3. Contact
               </h2>
               <p className="mt-2">
                 Questions about these terms? Reach out at{" "}
                 <a
                   href={`mailto:${site.email}`}
-                  className="text-[#4ADE80] underline underline-offset-4"
+                  className="text-signal-bright underline underline-offset-4"
                 >
                   {site.email}
                 </a>
@@ -68,10 +68,10 @@ export default function TermsPage() {
             </section>
           </div>
 
-          <div className="mt-12 border-t border-[#292824] pt-6">
+          <div className="mt-12 border-t border-hairline pt-6">
             <Link
               href="/"
-              className="font-mono text-xs uppercase tracking-[0.16em] text-[#4ADE80] hover:underline"
+              className="font-mono text-xs uppercase tracking-[0.16em] text-signal-bright hover:underline"
             >
               ← Back to {site.name}
             </Link>

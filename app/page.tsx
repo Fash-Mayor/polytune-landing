@@ -28,7 +28,7 @@ export default function HomePage() {
         {/* 04 · Free vs. Pro + Founding Listener Pressing Pass Waitlist */}
         <section
           id="waitlist"
-          className="relative border-b border-[#292824] bg-[#0B0B0A] py-20 sm:py-28 studio-grid"
+          className="relative border-b border-hairline bg-obsidian py-20 sm:py-28 studio-grid"
         >
           <div
             aria-hidden="true"
@@ -37,7 +37,7 @@ export default function HomePage() {
           <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#4ADE80]">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-signal-bright">
                   04 · Early Access Waitlist
                 </p>
                 <p className="mt-2 text-sm text-[#A6A094]">
@@ -47,11 +47,11 @@ export default function HomePage() {
                   pronunciation checks.
                 </p>
               </div>
-              <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#7D786D]">
-                <span className="rounded-full border border-[#292824] bg-[#131311] px-3 py-1 text-[#F3EFE6]">
+              <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A958A]">
+                <span className="rounded-full border border-hairline bg-chassis px-3 py-1 text-bone">
                   Free Tier Included
                 </span>
-                <span className="rounded-full border border-[#22C55E]/30 bg-[#121D15] px-3 py-1 text-[#4ADE80]">
+                <span className="rounded-full border border-signal/30 bg-[#121D15] px-3 py-1 text-signal-bright">
                   Android Beta First
                 </span>
               </div>

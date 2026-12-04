@@ -3,6 +3,7 @@ import { Fraunces, JetBrains_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { buildRootGraph } from "@/lib/jsonld";
+import { PostHogProvider } from "@/components/PostHogProvider";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -83,12 +84,12 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${outfit.variable} ${fraunces.variable} ${jetbrainsMono.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-[#0B0B0A] text-[#F3EFE6] antialiased">
+      <body className="min-h-full flex flex-col bg-obsidian text-bone antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {children}
+        <PostHogProvider>{children}</PostHogProvider>
       </body>
     </html>
   );

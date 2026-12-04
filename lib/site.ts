@@ -14,7 +14,7 @@ export const site = {
   shortDescription:
     "Turn the songs you already play into language lessons. Word-by-word breakdowns, pronunciation scoring, and flashcards built from your music.",
   description:
-    "PolyTune is an AI language-learning app that turns the songs you already listen to into lessons: word-by-word breakdowns, grammar notes, pronunciation scoring, 60-second song quizzes, spaced-repetition flashcards and a mastery score for every song. Join the Android waitlist.",
+    "PolyTune is an AI language-learning app that turns the songs you already listen to into lessons: word-by-word breakdowns, grammar notes, pronunciation scoring, song quizzes, spaced-repetition flashcards and a mastery score for every song. Join the Android waitlist.",
   email: "mayowasamson03@gmail.com",
   founder: "Mayowa Samson",
   locale: "en_US",

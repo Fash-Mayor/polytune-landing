@@ -10,16 +10,16 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: site.themeColor,
     theme_color: site.accent,
-    categories: ["education", "music"],
+    categories: ["education", "language learning", "music", "learn japanese", "learn korean", "learn chinese", "learn french", "learn spanish", "learn german", "learn italian", "learn russian", "learn portuguese", "learn dutch", "learn swedish", "learn norwegian", "learn danish", "learn finnish", "learn polish", "learn greek", "learn turkish", "learn hebrew", "learn arabic", "learn hindi", "learn bengali", "learn marathi", "learn urdu", "learn telugu", "learn tamil", "learn kannada", "learn malayalam", "learn punjabi", "learn gujarati", "learn marwari", "learn sinhala", "learn nepali", "learn burmese", "learn thai", "learn vietnamese", "learn tagalog", "learn indonesian", "learn malay"],
     icons: [
       {
-        src: "/PolyTuneLogo2.png",
-        sizes: "149x153",
+        src: "/icon.png",
+        sizes: "192x192",
         type: "image/png",
       },
       {
-        src: "/PolyTuneLogo.png",
-        sizes: "222x265",
+        src: "/apple-icon.png",
+        sizes: "180x180",
         type: "image/png",
       },
     ],

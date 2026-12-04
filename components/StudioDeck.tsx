@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { demoTracks } from "@/lib/demo-data";
 import { speak } from "@/lib/hooks";
+import { trackEvent } from "@/lib/analytics";
 
 type StudyMode = "learn" | "blur" | "cloze" | "immersion";
 type ConsoleTab = "study" | "quiz" | "shadow";
@@ -66,7 +67,12 @@ export function StudioDeck() {
   };
 
   const toggleSave = (id: string) => {
-    setSavedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+    const nextSaved = !savedIds[id];
+    setSavedIds((prev) => ({ ...prev, [id]: nextSaved }));
+    trackEvent("Studio_Deck_Word_Saved", {
+      language: track.langName,
+      saved: nextSaved,
+    });
   };
 
   const savedInTrack = track.tokens.filter((t) => savedIds[t.id]).length;
@@ -77,37 +83,40 @@ export function StudioDeck() {
 
   const runShadowDemo = () => {
     setShadowState("scanning");
+    trackEvent("Studio_Deck_Shadow_Simulated", {
+      language: track.langName,
+    });
     window.setTimeout(() => setShadowState("scored"), 1100);
   };
 
   return (
     <section
       id="studio-deck"
-      className="relative border-b border-[#292824] bg-[#0B0B0A] py-20 sm:py-28"
+      className="relative border-b border-hairline bg-obsidian py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Section header */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#4ADE80]">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-signal-bright">
               01 · Interactive Studio Deck
             </p>
-            <h2 className="mt-3 font-editorial text-4xl leading-[1.02] tracking-tight text-[#F3EFE6] sm:text-6xl">
+            <h2 className="mt-3 font-editorial text-4xl leading-[1.02] tracking-tight text-bone sm:text-6xl">
               Test the study engine{" "}
               <em className="italic text-[#B8B2A6]">right here.</em>
             </h2>
           </div>
           <p className="text-base leading-relaxed text-[#A6A094] lg:col-span-5">
             No fake static screenshots. Switch training-wheel modes, tap words
-            for an AI Deep Dive, save vocabulary to raise your Song Mastery %,
-            or try a 60-second quiz and pronunciation score below.
+            for an AI Deep Dive, save vocabulary to raise your Song Mastery,
+            or try a quiz and pronunciation score below.
           </p>
         </div>
 
         {/* Hardware console chassis */}
-        <div className="mt-12 overflow-hidden rounded-3xl border border-[#292824] bg-[#131311] shadow-[0_30px_90px_rgba(0,0,0,0.55)]">
+        <div className="mt-12 overflow-hidden rounded-3xl border border-hairline bg-chassis shadow-[0_30px_90px_rgba(0,0,0,0.55)]">
           {/* Top rack: Track selector + Mastery readout */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#292824] bg-[#0F0F0D] px-5 py-4 sm:px-7">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline bg-[#0F0F0D] px-5 py-4 sm:px-7">
             <div className="flex flex-wrap items-center gap-2">
               {demoTracks.map((t, i) => {
                 const active = i === trackIndex;
@@ -119,8 +128,8 @@ export function StudioDeck() {
                     aria-pressed={active}
                     className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-xs transition ${
                       active
-                        ? "border-[#22C55E] bg-[#22C55E]/15 font-semibold text-[#4ADE80]"
-                        : "border-[#292824] bg-[#161614] text-[#9A958A] hover:border-[#423F38] hover:text-[#F3EFE6]"
+                        ? "border-signal bg-signal/15 font-semibold text-signal-bright"
+                        : "border-hairline bg-[#161614] text-[#9A958A] hover:border-[#423F38] hover:text-bone"
                     }`}
                   >
                     <span>{t.langCode}</span>
@@ -131,20 +140,20 @@ export function StudioDeck() {
             </div>
 
             <div className="flex items-center gap-4">
-              <span className="rounded-md border border-[#292824] bg-[#161614] px-2.5 py-1 font-mono text-[11px] text-[#B8B2A6]">
+              <span className="rounded-md border border-hairline bg-[#161614] px-2.5 py-1 font-mono text-[11px] text-[#B8B2A6]">
                 {track.level}
               </span>
               <div className="flex items-center gap-2.5">
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#7D786D]">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A958A]">
                   Song Mastery
                 </span>
-                <span className="font-mono text-sm font-bold tabular-nums text-[#4ADE80]">
+                <span className="font-mono text-sm font-bold tabular-nums text-signal-bright">
                   {masteryPct}%
                 </span>
                 <div className="hidden h-2 w-20 overflow-hidden rounded-full bg-[#242320] sm:block">
                   <div
                     style={{ width: `${masteryPct}%` }}
-                    className="h-full rounded-full bg-[#22C55E] transition-all duration-300"
+                    className="h-full rounded-full bg-signal transition-all duration-300"
                   />
                 </div>
               </div>
@@ -155,7 +164,7 @@ export function StudioDeck() {
           <div
             role="tablist"
             aria-label="PolyTune learning modules"
-            className="grid grid-cols-3 border-b border-[#292824] bg-[#131311] font-mono text-xs"
+            className="grid grid-cols-3 border-b border-hairline bg-chassis font-mono text-xs"
           >
             {[
               {
@@ -167,8 +176,8 @@ export function StudioDeck() {
               {
                 id: "quiz" as const,
                 num: "B",
-                short: "60s Quiz",
-                label: "60s Post-Song Quiz",
+                short: "Quiz",
+                label: "Post-Song Quiz",
               },
               {
                 id: "shadow" as const,
@@ -184,17 +193,23 @@ export function StudioDeck() {
                   role="tab"
                   type="button"
                   aria-selected={active}
-                  onClick={() => setTab(item.id)}
+                  onClick={() => {
+                    setTab(item.id);
+                    trackEvent("Studio_Deck_Tab_Changed", {
+                      tab: item.id,
+                      language: track.langName,
+                    });
+                  }}
                   className={`flex items-center justify-center gap-2 border-b-2 px-2.5 py-4 transition sm:px-3 ${
                     active
-                      ? "border-[#22C55E] bg-[#181A17] text-[#F3EFE6]"
-                      : "border-transparent text-[#8E897E] hover:bg-[#171715] hover:text-[#F3EFE6]"
+                      ? "border-signal bg-[#181A17] text-bone"
+                      : "border-transparent text-[#8E897E] hover:bg-[#171715] hover:text-bone"
                   }`}
                 >
                   <span
                     className={`flex h-5 w-5 shrink-0 items-center justify-center rounded font-mono text-[10px] font-bold ${
                       active
-                        ? "bg-[#22C55E] text-[#0B0B0A]"
+                        ? "bg-signal text-obsidian"
                         : "bg-[#242320] text-[#9A958A]"
                     }`}
                   >
@@ -215,7 +230,7 @@ export function StudioDeck() {
                 <div>
                   {/* 4 progressive study mode pills */}
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7D786D]">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A958A]">
                       Training Wheels Mode
                     </span>
                     <span className="font-mono text-[11px] text-[#8E897E]">
@@ -234,15 +249,19 @@ export function StudioDeck() {
                             setMode(m.id);
                             setRevealedBlur(false);
                             setRevealedCloze({});
+                            trackEvent("Studio_Deck_Mode_Changed", {
+                              mode: m.id,
+                              language: track.langName,
+                            });
                           }}
                           aria-pressed={active}
                           className={`rounded-xl border px-3 py-2.5 text-left transition ${
                             active
-                              ? "border-[#22C55E] bg-[#162319] text-[#F3EFE6]"
-                              : "border-[#292824] bg-[#0F0F0D] text-[#9A958A] hover:border-[#423F38]"
+                              ? "border-signal bg-[#162319] text-bone"
+                              : "border-hairline bg-[#0F0F0D] text-[#9A958A] hover:border-[#423F38]"
                           }`}
                         >
-                          <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#4ADE80]">
+                          <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-signal-bright">
                             {m.tag}
                           </span>
                           <span className="mt-0.5 block text-xs font-semibold">
@@ -254,8 +273,8 @@ export function StudioDeck() {
                   </div>
 
                   {/* Interactive phrase stage */}
-                  <div className="mt-5 rounded-2xl border border-[#292824] bg-[#0B0B0A] p-5 sm:p-6">
-                    <div className="flex items-center justify-between font-mono text-[11px] text-[#7D786D]">
+                  <div className="mt-5 rounded-2xl border border-hairline bg-obsidian p-5 sm:p-6">
+                    <div className="flex items-center justify-between font-mono text-[11px] text-[#9A958A]">
                       <span>{track.title}</span>
                       <span>{track.bpm} BPM</span>
                     </div>
@@ -283,10 +302,10 @@ export function StudioDeck() {
                             }}
                             className={`group relative rounded-xl border px-3.5 py-2 text-left transition ${
                               masked
-                                ? "border-dashed border-[#F59E0B] bg-[#F59E0B]/10 text-[#FCD34D] hover:bg-[#F59E0B]/20"
+                                ? "border-dashed border-amber-led bg-amber-led/10 text-[#FCD34D] hover:bg-amber-led/20"
                                 : isSelected
-                                  ? "border-[#22C55E] bg-[#22C55E]/15 text-[#F3EFE6]"
-                                  : "border-[#292824] bg-[#151513] text-[#E6E1D6] hover:border-[#4A473F]"
+                                  ? "border-signal bg-signal/15 text-bone"
+                                  : "border-hairline bg-[#151513] text-[#E6E1D6] hover:border-[#4A473F]"
                             }`}
                           >
                             <span className="block text-xl font-semibold sm:text-2xl">
@@ -295,7 +314,7 @@ export function StudioDeck() {
                             {isSaved && !masked && (
                               <span
                                 title="Saved to Vocab Deck"
-                                className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border border-[#0B0B0A] bg-[#22C55E]"
+                                className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border border-obsidian bg-signal"
                               />
                             )}
                           </button>
@@ -305,7 +324,7 @@ export function StudioDeck() {
 
                     {/* Phonetic line */}
                     {mode !== "immersion" && (
-                      <p className="mt-4 font-mono text-sm text-[#4ADE80]">
+                      <p className="mt-4 font-mono text-sm text-signal-bright">
                         {track.roman}
                       </p>
                     )}
@@ -317,12 +336,12 @@ export function StudioDeck() {
                           <button
                             type="button"
                             onClick={() => setRevealedBlur(true)}
-                            className="inline-flex items-center gap-2 rounded-lg border border-dashed border-[#4A473F] bg-[#161614] px-3.5 py-2 text-sm text-[#B8B2A6] transition hover:border-[#22C55E] hover:text-[#F3EFE6]"
+                            className="inline-flex items-center gap-2 rounded-lg border border-dashed border-[#4A473F] bg-[#161614] px-3.5 py-2 text-sm text-[#B8B2A6] transition hover:border-signal hover:text-bone"
                           >
-                            <span className="blur-[4px] select-none">
+                            <span className="blur-xs select-none">
                               {track.natural}
                             </span>
-                            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#4ADE80]">
+                            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal-bright">
                               Tap to reveal
                             </span>
                           </button>
@@ -335,7 +354,7 @@ export function StudioDeck() {
                     )}
 
                     {mode === "immersion" && (
-                      <p className="mt-4 font-mono text-xs text-[#7D786D]">
+                      <p className="mt-4 font-mono text-xs text-[#9A958A]">
                         Immersion active — tap any word chip above to peek in the
                         Deep Dive panel →
                       </p>
@@ -344,7 +363,7 @@ export function StudioDeck() {
                 </div>
 
                 {/* Chorus A/B Loop hardware bar */}
-                <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#292824] bg-[#0F0F0D] px-4 py-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-hairline bg-[#0F0F0D] px-4 py-3.5">
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
@@ -352,18 +371,18 @@ export function StudioDeck() {
                       aria-pressed={loopActive}
                       className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition ${
                         loopActive
-                          ? "border-[#22C55E] bg-[#22C55E] text-[#0B0B0A]"
-                          : "border-[#292824] bg-[#1B1B18] text-[#A6A094]"
+                          ? "border-signal bg-signal text-obsidian"
+                          : "border-hairline bg-bay text-[#A6A094]"
                       }`}
                     >
                       <span>⇄ A–B LOOP</span>
                     </button>
                     <div>
-                      <p className="font-mono text-xs text-[#F3EFE6]">
+                      <p className="font-mono text-xs text-bone">
                         {track.bars} ·{" "}
                         <span
                           className={
-                            loopActive ? "text-[#4ADE80]" : "text-[#7D786D]"
+                            loopActive ? "text-signal-bright" : "text-[#9A958A]"
                           }
                         >
                           {loopActive ? "Repeating tricky section" : "Standby"}
@@ -378,7 +397,7 @@ export function StudioDeck() {
                   <button
                     type="button"
                     onClick={() => speak(track.original, track.tts, 0.75)}
-                    className="rounded-full border border-[#292824] bg-[#161614] px-3.5 py-1.5 font-mono text-xs text-[#F3EFE6] transition hover:border-[#4ADE80]"
+                    className="rounded-full border border-hairline bg-[#161614] px-3.5 py-1.5 font-mono text-xs text-bone transition hover:border-signal-bright"
                   >
                     ▶ Hear Phrase 0.75x
                   </button>
@@ -386,10 +405,10 @@ export function StudioDeck() {
               </div>
 
               {/* Right 5 cols: AI Word Deep Dive inspector */}
-              <div className="flex flex-col justify-between rounded-2xl border border-[#292824] bg-[#0B0B0A] p-5 sm:p-6 lg:col-span-5">
+              <div className="flex flex-col justify-between rounded-2xl border border-hairline bg-obsidian p-5 sm:p-6 lg:col-span-5">
                 <div>
                   <div className="flex items-center justify-between gap-2 border-b border-[#1D1C19] pb-4">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#4ADE80]">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-signal-bright">
                       AI Word Deep Dive
                     </span>
                     <span className="rounded-md bg-[#181815] px-2 py-0.5 font-mono text-[11px] text-[#B8B2A6]">
@@ -399,10 +418,10 @@ export function StudioDeck() {
 
                   <div className="mt-5 flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-3xl font-semibold text-[#F3EFE6]">
+                      <p className="text-3xl font-semibold text-bone">
                         {selectedToken.surface}
                       </p>
-                      <p className="mt-1 font-mono text-xs text-[#4ADE80]">
+                      <p className="mt-1 font-mono text-xs text-signal-bright">
                         {selectedToken.reading}
                       </p>
                       <p className="mt-0.5 font-mono text-xs text-[#8E897E]">
@@ -413,7 +432,7 @@ export function StudioDeck() {
                       type="button"
                       onClick={() => speak(selectedToken.surface, track.tts, 0.7)}
                       aria-label={`Hear ${selectedToken.surface} slowly`}
-                      className="rounded-xl border border-[#292824] bg-[#161614] px-3 py-2 font-mono text-xs text-[#F3EFE6] hover:border-[#22C55E]"
+                      className="rounded-xl border border-hairline bg-[#161614] px-3 py-2 font-mono text-xs text-bone hover:border-signal"
                     >
                       🔊 0.7x
                     </button>
@@ -421,16 +440,16 @@ export function StudioDeck() {
 
                   <div className="mt-5 space-y-4">
                     <div className="rounded-xl border border-[#1E1D1A] bg-[#121210] p-3.5">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7D786D]">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9A958A]">
                         Meaning in this line
                       </p>
-                      <p className="mt-1 text-sm font-medium text-[#F3EFE6]">
+                      <p className="mt-1 text-sm font-medium text-bone">
                         {selectedToken.meaning}
                       </p>
                     </div>
 
                     <div className="rounded-xl border border-[#1E1D1A] bg-[#121210] p-3.5">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7D786D]">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9A958A]">
                         Grammar Note
                       </p>
                       <p className="mt-1 text-sm leading-relaxed text-[#B8B2A6]">
@@ -439,7 +458,7 @@ export function StudioDeck() {
                     </div>
 
                     <div className="rounded-xl border border-[#1E1D1A] bg-[#121210] p-3.5">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7D786D]">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9A958A]">
                         Whole-Line Pattern
                       </p>
                       <p className="mt-1 text-xs leading-relaxed text-[#9A958A]">
@@ -455,8 +474,8 @@ export function StudioDeck() {
                     onClick={() => toggleSave(selectedToken.id)}
                     className={`w-full rounded-xl px-4 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] transition ${
                       savedIds[selectedToken.id]
-                        ? "border border-[#22C55E]/40 bg-[#142218] text-[#4ADE80]"
-                        : "bg-[#22C55E] text-[#0B0B0A] hover:bg-[#4ADE80]"
+                        ? "border border-signal/40 bg-[#142218] text-signal-bright"
+                        : "bg-signal text-obsidian hover:bg-signal-bright"
                     }`}
                   >
                     {savedIds[selectedToken.id]
@@ -468,14 +487,14 @@ export function StudioDeck() {
             </div>
           )}
 
-          {/* PANEL B: 60-SECOND POST-SONG QUIZ */}
+          {/* PANEL B: POST-SONG QUIZ */}
           {tab === "quiz" && (
             <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-5">
-                <span className="inline-block rounded-full border border-[#22C55E]/40 bg-[#22C55E]/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#4ADE80]">
-                  Song Lesson · 60s Check
+                <span className="inline-block rounded-full border border-signal/40 bg-signal/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-signal-bright">
+                  Song Lesson · Check
                 </span>
-                <h3 className="mt-4 font-editorial text-3xl text-[#F3EFE6]">
+                <h3 className="mt-4 font-editorial text-3xl text-bone">
                   Turn every replay into active recall.
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#A6A094]">
@@ -486,14 +505,14 @@ export function StudioDeck() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#292824] bg-[#0B0B0A] p-5 sm:p-7 lg:col-span-7">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7D786D]">
+              <div className="rounded-2xl border border-hairline bg-obsidian p-5 sm:p-7 lg:col-span-7">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A958A]">
                   Question 1 of 4 · {track.langName}
                 </p>
-                <p className="mt-3 text-lg font-medium text-[#F3EFE6]">
+                <p className="mt-3 text-lg font-medium text-bone">
                   {track.quiz.prompt}
                 </p>
-                <p className="mt-3 rounded-xl border border-[#242320] bg-[#141412] px-4 py-3 font-mono text-base text-[#4ADE80]">
+                <p className="mt-3 rounded-xl border border-[#242320] bg-ink px-4 py-3 font-mono text-base text-signal-bright">
                   {track.quiz.blankLine}
                 </p>
 
@@ -502,15 +521,15 @@ export function StudioDeck() {
                     const picked = quizChoice === idx;
                     const isCorrect = idx === track.quiz.correctIndex;
                     let cls =
-                      "border-[#292824] bg-[#151513] text-[#F3EFE6] hover:border-[#4A473F]";
+                      "border-hairline bg-[#151513] text-bone hover:border-[#4A473F]";
                     if (quizChoice !== null) {
                       if (isCorrect) {
                         cls =
-                          "border-[#22C55E] bg-[#132418] text-[#4ADE80] font-semibold";
+                          "border-signal bg-[#132418] text-signal-bright font-semibold";
                       } else if (picked) {
                         cls = "border-rose-500/70 bg-rose-500/10 text-rose-300";
                       } else {
-                        cls = "border-[#1F1E1B] bg-[#10100E] text-[#6F6A60]";
+                        cls = "border-[#1F1E1B] bg-[#10100E] text-[#9A958A]";
                       }
                     }
 
@@ -518,10 +537,16 @@ export function StudioDeck() {
                       <button
                         key={opt}
                         type="button"
-                        onClick={() => setQuizChoice(idx)}
+                        onClick={() => {
+                          setQuizChoice(idx);
+                          trackEvent("Studio_Deck_Quiz_Answered", {
+                            language: track.langName,
+                            correct: idx === track.quiz.correctIndex,
+                          });
+                        }}
                         className={`rounded-xl border px-4 py-3 text-left text-sm transition ${cls}`}
                       >
-                        <span className="mr-2 font-mono text-xs opacity-60">
+                        <span className="mr-2 font-mono text-xs text-[#9A958A]">
                           {String.fromCharCode(65 + idx)}.
                         </span>
                         {opt}
@@ -531,9 +556,9 @@ export function StudioDeck() {
                 </div>
 
                 {quizChoice !== null && (
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#22C55E]/30 bg-[#121D15] px-4 py-3 text-xs text-[#D6E8DB]">
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-signal/30 bg-[#121D15] px-4 py-3 text-xs text-[#D6E8DB]">
                     <p>
-                      <strong className="text-[#4ADE80]">
+                      <strong className="text-signal-bright">
                         {quizChoice === track.quiz.correctIndex
                           ? "Spot on! "
                           : "Good try — "}
@@ -543,7 +568,7 @@ export function StudioDeck() {
                     <button
                       type="button"
                       onClick={() => setQuizChoice(null)}
-                      className="font-mono uppercase tracking-[0.14em] text-[#4ADE80] underline"
+                      className="font-mono uppercase tracking-[0.14em] text-signal-bright underline"
                     >
                       Reset
                     </button>
@@ -557,10 +582,10 @@ export function StudioDeck() {
           {tab === "shadow" && (
             <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-5">
-                <span className="inline-block rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#FCD34D]">
+                <span className="inline-block rounded-full border border-amber-led/40 bg-amber-led/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#FCD34D]">
                   Multimodal Voice Coach
                 </span>
-                <h3 className="mt-4 font-editorial text-3xl text-[#F3EFE6]">
+                <h3 className="mt-4 font-editorial text-3xl text-bone">
                   Sing or say it back. Know exactly what landed.
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#A6A094]">
@@ -574,7 +599,7 @@ export function StudioDeck() {
                     type="button"
                     onClick={runShadowDemo}
                     disabled={shadowState === "scanning"}
-                    className="rounded-xl bg-[#22C55E] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-[#0B0B0A] transition hover:bg-[#4ADE80] disabled:opacity-60"
+                    className="rounded-xl bg-signal px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-obsidian transition hover:bg-signal-bright disabled:opacity-60"
                   >
                     {shadowState === "scanning"
                       ? "Analyzing Take..."
@@ -583,14 +608,14 @@ export function StudioDeck() {
                   <button
                     type="button"
                     onClick={() => speak(track.original, track.tts, 0.85)}
-                    className="rounded-xl border border-[#292824] bg-[#161614] px-4 py-3 font-mono text-xs text-[#F3EFE6] hover:border-[#4A473F]"
+                    className="rounded-xl border border-hairline bg-[#161614] px-4 py-3 font-mono text-xs text-bone hover:border-[#4A473F]"
                   >
                     ▶ Hear Model Audio
                   </button>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#292824] bg-[#0B0B0A] p-5 sm:p-7 lg:col-span-7">
+              <div className="rounded-2xl border border-hairline bg-obsidian p-5 sm:p-7 lg:col-span-7">
                 {shadowState === "scanning" ? (
                   <div className="flex flex-col items-center justify-center py-12 text-center">
                     <div className="flex h-12 items-end gap-1.5">
@@ -602,12 +627,12 @@ export function StudioDeck() {
                               height: `${Math.round(h * 100)}%`,
                               animationDelay: `${i * 0.08}s`,
                             }}
-                            className="w-1.5 rounded-full bg-[#4ADE80] eq-bar"
+                            className="w-1.5 rounded-full bg-signal-bright eq-bar"
                           />
                         ),
                       )}
                     </div>
-                    <p className="mt-4 font-mono text-xs uppercase tracking-[0.18em] text-[#4ADE80]">
+                    <p className="mt-4 font-mono text-xs uppercase tracking-[0.18em] text-signal-bright">
                       Scoring syllables &amp; cadence...
                     </p>
                   </div>
@@ -615,15 +640,15 @@ export function StudioDeck() {
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1D1C19] pb-5">
                       <div>
-                        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7D786D]">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A958A]">
                           Take Result · {track.langName}
                         </p>
-                        <p className="mt-1 text-lg font-medium text-[#F3EFE6]">
+                        <p className="mt-1 text-lg font-medium text-bone">
                           {track.original}
                         </p>
                       </div>
-                      <div className="flex items-baseline gap-1 rounded-2xl border border-[#22C55E]/40 bg-[#121F16] px-4 py-2">
-                        <span className="font-mono text-3xl font-bold tabular-nums text-[#4ADE80]">
+                      <div className="flex items-baseline gap-1 rounded-2xl border border-signal/40 bg-[#121F16] px-4 py-2">
+                        <span className="font-mono text-3xl font-bold tabular-nums text-signal-bright">
                           {track.shadow.score}
                         </span>
                         <span className="font-mono text-xs text-[#7D8C81]">
@@ -636,9 +661,9 @@ export function StudioDeck() {
                       {track.shadow.words.map((w) => {
                         const style =
                           w.status === "good"
-                            ? "border-[#22C55E]/40 bg-[#22C55E]/10 text-[#6EE7B7]"
+                            ? "border-signal/40 bg-signal/10 text-[#6EE7B7]"
                             : w.status === "close"
-                              ? "border-[#F59E0B]/50 bg-[#F59E0B]/10 text-[#FCD34D]"
+                              ? "border-amber-led/50 bg-amber-led/10 text-[#FCD34D]"
                               : "border-rose-500/50 bg-rose-500/10 text-rose-300";
                         return (
                           <div
@@ -656,7 +681,7 @@ export function StudioDeck() {
                       })}
                     </div>
 
-                    <div className="mt-5 rounded-xl border border-[#1E1D1A] bg-[#131311] p-4">
+                    <div className="mt-5 rounded-xl border border-[#1E1D1A] bg-chassis p-4">
                       <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FCD34D]">
                         Coaching Tip
                       </p>

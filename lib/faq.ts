@@ -7,7 +7,7 @@ export type Faq = { q: string; a: string };
 export const faqs: Faq[] = [
   {
     q: "What is PolyTune?",
-    a: "PolyTune is an AI language-learning app that turns the songs you already listen to into lessons. It runs alongside your music app and gives you word-by-word breakdowns, grammar notes, pronunciation scoring, 60-second song quizzes and spaced-repetition flashcards, with a mastery score for every song you study.",
+    a: "PolyTune is an AI language-learning app that turns the songs you already listen to into lessons. It runs alongside your music app and gives you word-by-word breakdowns, grammar notes, pronunciation scoring, song quizzes and spaced-repetition flashcards, with a mastery score for every song you study.",
   },
   {
     q: "How does learning a language with music work?",

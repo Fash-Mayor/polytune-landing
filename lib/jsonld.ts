@@ -48,7 +48,7 @@ export function buildRootGraph() {
         featureList: [
           "Word-by-word AI breakdowns and grammar notes in context",
           "Phonetic readings for kanji, Hangul, hanzi, Devanagari, Arabic and more",
-          "Song Lessons with CEFR difficulty levels, key vocabulary and 60-second quizzes",
+          "Song Lessons with CEFR difficulty levels, key vocabulary and quizzes",
           "AI pronunciation scoring (0-100) with word-level feedback and coaching tips",
           "Four progressive study modes: Learn, Blur Recall, Smart Cloze and Immersion",
           "Tap-to-seek and Chorus A/B looping alongside your music player",
@@ -115,7 +115,7 @@ export function buildHomeGraph() {
           {
             "@type": "HowToStep",
             position: 3,
-            name: "Take the 60-second Song Quiz and shadow out loud",
+            name: "Take the Song Quiz and shadow out loud",
             text: "Check your understanding with a short post-song quiz and record a quick take to receive a 0–100 word-by-word pronunciation score and coaching tip.",
           },
           {

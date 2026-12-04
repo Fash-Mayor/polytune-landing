@@ -102,7 +102,7 @@ export default async function OpenGraphImage() {
             }}
           >
             Musical AI language learning — word breakdowns, pronunciation
-            scoring, 60-second song quizzes, and FSRS flashcards.
+            scoring, song quizzes, and FSRS flashcards.
           </p>
         </div>
 

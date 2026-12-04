@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { trackEvent } from "./analytics";
 
 export type WaitlistState =
   | { status: "idle" }
@@ -125,6 +126,12 @@ export async function join(input: {
       /* ignore */
     }
     emit(next);
+    trackEvent("Waitlist_Joined", {
+      source: input.source,
+      language: next.language ?? "unspecified",
+      already: next.already,
+      position: next.position,
+    });
   } catch {
     emit({
       status: "error",

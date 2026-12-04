@@ -69,16 +69,16 @@ export function WaitlistForm({
       return (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#22C55E]/40 bg-[#121D15] px-4 py-3.5 text-sm"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-signal/40 bg-[#121D15] px-4 py-3.5 text-sm"
         >
           <div className="flex items-center gap-3">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#22C55E] font-mono text-xs font-bold text-[#0B0B0A]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-signal font-mono text-xs font-bold text-obsidian">
               ✓
             </span>
             <div>
-              <p className="font-medium text-[#F3EFE6]">
+              <p className="font-medium text-bone">
                 {state.already ? "You're already on the list" : "Pass reserved"} ·{" "}
-                <span className="font-mono text-[#4ADE80]">{num}</span>
+                <span className="font-mono text-signal-bright">{num}</span>
               </p>
               <p className="font-mono text-[11px] text-[#9A958A]">
                 {maskEmail(state.email)}
@@ -89,7 +89,7 @@ export function WaitlistForm({
           <button
             type="button"
             onClick={reset}
-            className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A958A] underline underline-offset-4 hover:text-[#F3EFE6]"
+            className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A958A] underline underline-offset-4 hover:text-bone"
           >
             Use another email
           </button>
@@ -100,19 +100,19 @@ export function WaitlistForm({
     return (
       <div
         role="status"
-        className="relative overflow-hidden rounded-3xl border border-[#22C55E]/45 bg-[#111913] p-6 sm:p-10"
+        className="relative overflow-hidden rounded-3xl border border-signal/45 bg-[#111913] p-6 sm:p-10"
       >
         <span className="ticket-notch-left" aria-hidden="true" />
         <span className="ticket-notch-right" aria-hidden="true" />
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-dashed border-[#22C55E]/30 pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-dashed border-signal/30 pb-6">
           <div className="flex items-center gap-3">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#22C55E] animate-led" />
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#4ADE80]">
+            <span className="h-2.5 w-2.5 rounded-full bg-signal animate-led" />
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-signal-bright">
               Founding Listener Pass · Confirmed
             </span>
           </div>
-          <span className="rounded-full border border-[#22C55E]/40 bg-[#22C55E]/15 px-3 py-1 font-mono text-xs font-semibold text-[#4ADE80]">
+          <span className="rounded-full border border-signal/40 bg-signal/15 px-3 py-1 font-mono text-xs font-semibold text-signal-bright">
             PRESSING {num}
           </span>
         </div>
@@ -122,7 +122,7 @@ export function WaitlistForm({
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7D8C81]">
               Listener Email
             </p>
-            <p className="mt-1 font-mono text-sm text-[#F3EFE6]">
+            <p className="mt-1 font-mono text-sm text-bone">
               {maskEmail(state.email)}
             </p>
           </div>
@@ -130,7 +130,7 @@ export function WaitlistForm({
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7D8C81]">
               Tuned Station
             </p>
-            <p className="mt-1 text-sm font-medium text-[#F3EFE6]">
+            <p className="mt-1 text-sm font-medium text-bone">
               {state.language
                 ? `${state.language}${tunedLang ? ` · ${tunedLang.freq.toFixed(1)} MHz` : ""}`
                 : "All 10 Languages"}
@@ -140,7 +140,7 @@ export function WaitlistForm({
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7D8C81]">
               First Wave
             </p>
-            <p className="mt-1 text-sm font-medium text-[#F3EFE6]">
+            <p className="mt-1 text-sm font-medium text-bone">
               Android Early Access
             </p>
           </div>
@@ -150,14 +150,14 @@ export function WaitlistForm({
           <button
             type="button"
             onClick={copyShare}
-            className="inline-flex items-center gap-2 rounded-full bg-[#22C55E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0B0B0A] transition hover:bg-[#4ADE80]"
+            className="inline-flex items-center gap-2 rounded-full bg-signal px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-obsidian transition hover:bg-signal-bright"
           >
             {copied ? "Link Copied ✓" : "Share PolyTune With a Friend"}
           </button>
           <button
             type="button"
             onClick={reset}
-            className="rounded-full border border-[#292824] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A958A] transition hover:border-[#4A473F] hover:text-[#F3EFE6]"
+            className="rounded-full border border-hairline px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A958A] transition hover:border-[#4A473F] hover:text-bone"
           >
             Register another email
           </button>
@@ -181,7 +181,7 @@ export function WaitlistForm({
           className="hidden"
           aria-hidden="true"
         />
-        <div className="flex flex-col gap-2.5 rounded-2xl border border-[#292824] bg-[#131311] p-2 transition-colors focus-within:border-[#22C55E]/70 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-hairline bg-chassis p-2 transition-colors focus-within:border-signal/70 sm:flex-row sm:items-center">
           <label htmlFor={`email-${source}`} className="sr-only">
             Email address
           </label>
@@ -193,12 +193,12 @@ export function WaitlistForm({
             placeholder="Enter your email for early access"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full flex-1 bg-transparent px-3.5 py-2.5 text-sm text-[#F3EFE6] placeholder:text-[#767166] focus:outline-none"
+            className="w-full flex-1 bg-transparent px-3.5 py-2.5 text-sm text-bone placeholder:text-[#9A958A] focus:outline-none"
           />
           <button
             type="submit"
             disabled={state.status === "loading"}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#22C55E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[#0B0B0A] transition hover:bg-[#4ADE80] disabled:opacity-60"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-signal px-5 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-obsidian transition hover:bg-signal-bright disabled:opacity-60"
           >
             {state.status === "loading" ? "Tuning in..." : "Join Waitlist"}
             <span aria-hidden="true">→</span>
@@ -211,11 +211,11 @@ export function WaitlistForm({
           </p>
         )}
 
-        <p className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-[#7D786D]">
+        {/* <p className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-[#9A958A]">
           <span>Android first · Free plan at launch</span>
           <span aria-hidden="true">·</span>
           <span>No spam, unsubscribe anytime</span>
-        </p>
+        </p> */}
       </form>
     );
   }
@@ -225,7 +225,7 @@ export function WaitlistForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="relative overflow-hidden rounded-3xl border border-[#292824] bg-[#131311] p-6 sm:p-10"
+      className="relative overflow-hidden rounded-3xl border border-hairline bg-chassis p-6 sm:p-10"
     >
       <span className="ticket-notch-left" aria-hidden="true" />
       <span className="ticket-notch-right" aria-hidden="true" />
@@ -241,23 +241,23 @@ export function WaitlistForm({
         aria-hidden="true"
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-[#292824] pb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-hairline pb-6">
         <div className="flex items-center gap-2.5">
-          <span className="h-2 w-2 rounded-full bg-[#22C55E] animate-led" />
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#4ADE80]">
+          <span className="h-2 w-2 rounded-full bg-signal animate-led" />
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-signal-bright">
             Edition 01 · Founding Listener Pressing Pass
           </span>
         </div>
-        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7D786D]">
+        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A958A]">
           ANDROID EARLY ACCESS
         </span>
       </div>
 
       <div className="mt-7 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <h2 className="font-editorial text-3xl leading-[1.08] tracking-tight text-[#F3EFE6] sm:text-5xl">
+          <h2 className="font-editorial text-3xl leading-[1.08] tracking-tight text-bone sm:text-5xl">
             Claim your seat before{" "}
-            <em className="italic text-[#4ADE80]">the first drop.</em>
+            <em className="italic text-signal-bright">the first drop.</em>
           </h2>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-[#A6A094] sm:text-base">
             PolyTune is in active testing on Android. Join the waitlist for
@@ -282,8 +282,8 @@ export function WaitlistForm({
                     aria-pressed={active}
                     className={`rounded-full border px-3 py-1.5 text-xs transition ${
                       active
-                        ? "border-[#22C55E] bg-[#22C55E]/15 font-medium text-[#4ADE80]"
-                        : "border-[#292824] bg-[#1B1B18] text-[#A6A094] hover:border-[#423F38] hover:text-[#F3EFE6]"
+                        ? "border-signal bg-signal/15 font-medium text-signal-bright"
+                        : "border-hairline bg-bay text-[#A6A094] hover:border-[#423F38] hover:text-bone"
                     }`}
                   >
                     {lang}
@@ -309,12 +309,12 @@ export function WaitlistForm({
                 placeholder="you@domain.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full flex-1 rounded-xl border border-[#292824] bg-[#0B0B0A] px-4 py-3.5 text-sm text-[#F3EFE6] placeholder:text-[#666158] focus:border-[#22C55E] focus:outline-none"
+                className="w-full flex-1 rounded-xl border border-hairline bg-obsidian px-4 py-3.5 text-sm text-bone placeholder:text-[#9A958A] focus:border-signal focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={state.status === "loading"}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#22C55E] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#0B0B0A] transition hover:bg-[#4ADE80] active:scale-[0.98] disabled:opacity-60"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-signal px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian transition hover:bg-signal-bright active:scale-[0.98] disabled:opacity-60"
               >
                 {state.status === "loading" ? "Reserving..." : "Reserve Pass"}
                 <span aria-hidden="true">↗</span>
