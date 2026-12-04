@@ -25,6 +25,6 @@ npm run dev
 
 Copy `.env.example` to `.env.local` (or set environment variables in Vercel/your host):
 
-- `NEXT_PUBLIC_SITE_URL` — your canonical production URL (e.g. `https://polytune.app`)
+- `NEXT_PUBLIC_SITE_URL` — your canonical production URL (e.g. `https://www.polytune.app`)
 - `SUPABASE_URL` & `SUPABASE_SERVICE_ROLE_KEY` — run `supabase/waitlist.sql` in your Supabase SQL Editor to store waitlist signups persistently.
 - **Vercel Web Analytics & Speed Insights** — pre-wired in `app/layout.tsx` (zero env vars required; toggle both on in your Vercel project dashboard).

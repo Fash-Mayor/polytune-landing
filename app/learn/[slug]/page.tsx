@@ -25,7 +25,7 @@ export async function generateMetadata({
   if (!lang) return {};
 
   const title = `Learn ${lang.name} with Music`;
-  const description = `Learn ${lang.name} (${lang.native}) through ${lang.genres.slice(0, 3).join(", ")} and the songs you love. Word-by-word AI breakdowns, ${lang.scripts.toLowerCase()}, pronunciation scoring, quizzes, and FSRS flashcards.`;
+  const description = `Learn ${lang.name} (${lang.native}) through ${lang.genres.slice(0, 2).join(" & ")} songs: AI word breakdowns, pronunciation scoring, quizzes, and FSRS flashcards.`;
 
   return {
     title,
