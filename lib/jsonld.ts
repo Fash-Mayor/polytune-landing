@@ -66,7 +66,7 @@ export function buildRootGraph() {
           },
           {
             "@type": "Offer",
-            name: "PolyTune Pro",
+            name: "PolyTune Encore",
             price: "6.99",
             priceCurrency: "USD",
             availability: "https://schema.org/PreOrder",
