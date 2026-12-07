@@ -21,12 +21,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...languageEntries,
     {
-      url: absoluteUrl("/llms.txt"),
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.6,
-    },
-    {
       url: absoluteUrl("/privacy"),
       lastModified: now,
       changeFrequency: "monthly",

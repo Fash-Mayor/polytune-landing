@@ -87,14 +87,6 @@ export function SiteFooter() {
                   Terms of Use
                 </Link>
               </li>
-              <li>
-                <a
-                  href="/llms.txt"
-                  className="font-mono text-xs text-[#000000] transition-colors"
-                >
-                  /llms.txt
-                </a>
-              </li>
               {/* <li>
                 <a
                   href={`mailto:${site.email}`}
