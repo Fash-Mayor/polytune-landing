@@ -39,7 +39,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Is PolyTune free?",
-    a: "PolyTune will have a free plan that covers the core experience every day, plus an optional Pro plan with unlimited Song Lessons, breakdowns and flashcards, extra study modes and more daily pronunciation checks.",
+    a: "PolyTune will have a free plan that covers the core experience every day, plus PolyTune Encore — an optional membership with unlimited Song Lessons, breakdowns and flashcards, extra study modes and more daily pronunciation checks.",
   },
   {
     q: "Is PolyTune available on iPhone?",

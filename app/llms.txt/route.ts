@@ -29,7 +29,7 @@ export function GET() {
     "",
     "## Pricing Summary",
     "- Free Plan: Daily core study experience, Song Lessons, breakdowns, spaced-repetition flashcards, and Blur Recall.",
-    "- PolyTune Pro: Unlimited Song Lessons, breakdowns, and flashcards, Chorus A/B looping, Smart Cloze & Immersion modes, full Song Mastery tracking, and up to 30 daily AI pronunciation checks.",
+    "- PolyTune Encore: Unlimited Song Lessons, breakdowns, and flashcards, Chorus A/B looping, Smart Cloze & Immersion modes, full Song Mastery tracking, and up to 30 daily AI pronunciation checks.",
     "",
     "## Language Guides",
     ...languages.map(

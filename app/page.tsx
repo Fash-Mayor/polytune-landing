@@ -25,7 +25,7 @@ export default function HomePage() {
         <LinerNotesSection />
         <LanguageCatalog />
 
-        {/* 04 · Free vs. Pro + Founding Listener Pressing Pass Waitlist */}
+        {/* 04 · Free vs. PolyTune Encore + Founding Listener Pressing Pass Waitlist */}
         <section
           id="waitlist"
           className="relative border-b border-hairline bg-obsidian py-20 sm:py-28 studio-grid"
@@ -41,7 +41,7 @@ export default function HomePage() {
                   04 · Early Access Waitlist
                 </p>
                 <p className="mt-2 text-sm text-[#A6A094]">
-                  Generous free daily plan at launch. Optional Pro unlocks
+                  Generous free daily plan at launch. PolyTune Encore unlocks
                   unlimited lessons, breakdowns, flashcards, Chorus A/B looping,
                   Smart Cloze &amp; Immersion modes, and 30 daily AI
                   pronunciation checks.

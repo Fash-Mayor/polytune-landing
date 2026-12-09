@@ -36,6 +36,7 @@ export const site = {
     "FSRS flashcards",
     "learn vocabulary from songs",
     "PolyTune",
+    "PolyTune Encore",
   ],
 } as const;
 
