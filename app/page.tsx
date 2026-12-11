@@ -43,8 +43,8 @@ export default function HomePage() {
                 <p className="mt-2 text-sm text-[#A6A094]">
                   Generous free daily plan at launch. PolyTune Encore unlocks
                   unlimited lessons, breakdowns, flashcards, Chorus A/B looping,
-                  Smart Cloze &amp; Immersion modes, and 30 daily AI
-                  pronunciation checks.
+                  Smart Cloze &amp; Immersion modes, offline downloads, and AI
+                  Pronunciation Coach.
                 </p>
               </div>
               <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A958A]">
